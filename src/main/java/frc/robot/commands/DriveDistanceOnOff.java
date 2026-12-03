@@ -13,6 +13,7 @@ public class DriveDistanceOnOff extends Command {
   private final double m_distance;
   private final double m_speed;
 
+  // These default values are used to populate the dashboard
   private final double TURN_EFFORT = 0.5;
   private final double TURN_RANGE = 0.2;
 
@@ -45,19 +46,25 @@ public class DriveDistanceOnOff extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
+    // We want to keep the robot driving straight.
+    // We are going to measure where the robot is pointing,
+    // and then try to adjust if we are too far left or right.
     double steer, error, left, right;
     left = m_drive.getLeftDistanceInch();
     right = m_drive.getRightDistanceInch();
+    // We want the wheels to turn the same amount
+    // The error amount is the difference between the wheels
     error = left - right;
+    // Send fresh measurmenets to the dashboard
     SmartDashboard.putNumber("LEFT_DIST", left);
     SmartDashboard.putNumber("RIGHT_DIST", right);
     SmartDashboard.putNumber("ERROR_DIST", error);
 
+    // Get fresh values from Elastic, or if they were blank a default fallback value
     double turnEffort = SmartDashboard.getNumber("TURN_EFFORT", TURN_EFFORT);
     double turnRange = SmartDashboard.getNumber("TURN_RANGE", TURN_RANGE);
 
-    // error 20, pointed right, left is ahead
-    // WANT TO STEER???? want to turn left
+    // This is the control logic where we make decisions about how to steer
     if(error > turnRange) {
       steer = turnEffort;
     } else if(error < -turnRange) {
@@ -65,8 +72,10 @@ public class DriveDistanceOnOff extends Command {
     } else {
       steer = 0;
     }
+    // Let the dashboard know what steer we decided to apply
     SmartDashboard.putNumber("STEER", steer);
 
+    // This is the action part where the motor power is set
     m_drive.arcadeDrive(m_speed, steer);
   }
 

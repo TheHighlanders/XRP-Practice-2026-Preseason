@@ -65,9 +65,10 @@ public class RobotContainer {
         .onFalse(new PrintCommand("USER Button Released"));
 
     JoystickButton joystickAButton = new JoystickButton(m_controller, 1);
-    joystickAButton
-        .onTrue(new InstantCommand(() -> m_arm.setAngle(45.0), m_arm))
-        .onFalse(new InstantCommand(() -> m_arm.setAngle(0.0), m_arm));
+    // joystickAButton
+    //     .onTrue(new InstantCommand(() -> m_arm.setAngle(45.0), m_arm))
+    //     .onFalse(new InstantCommand(() -> m_arm.setAngle(0.0), m_arm));
+    joystickAButton.onTrue(new DriveDistance(1, 10, m_drivetrain));
 
     JoystickButton joystickBButton = new JoystickButton(m_controller, 2);
     joystickBButton

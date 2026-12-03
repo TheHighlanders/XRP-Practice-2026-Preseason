@@ -30,8 +30,8 @@ public class DriveTime extends Command {
   // Called when the command is initially scheduled.
   @Override
   public void initialize() {
-    m_startTime = System.currentTimeMillis();
     m_drive.arcadeDrive(0, 0);
+    m_startTime = System.currentTimeMillis();
   }
 
   // Called every time the scheduler runs while the command is scheduled.
@@ -49,6 +49,7 @@ public class DriveTime extends Command {
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    return (System.currentTimeMillis() - m_startTime) >= m_duration;
+    return (System.currentTimeMillis() - m_startTime)
+             >= m_duration;
   }
 }
