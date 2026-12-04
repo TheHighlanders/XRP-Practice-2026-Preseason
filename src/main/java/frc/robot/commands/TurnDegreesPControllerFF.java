@@ -68,7 +68,8 @@ public class TurnDegreesPControllerFF extends Command {
     */
     double inchPerDegree = Math.PI * 6.102 / 360;
     // Compare distance travelled from start to distance based on degree turn
-    return getAverageTurningDistance() >= (inchPerDegree * m_degrees);
+    return getAverageTurningDistance() >= (inchPerDegree * m_degrees)
+     && m_drive.getAverageRateInchPerSec() < 0.1;
   }
 
   private double getCurrentDegrees() {

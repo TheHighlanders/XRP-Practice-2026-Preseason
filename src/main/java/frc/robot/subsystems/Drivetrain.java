@@ -93,7 +93,7 @@ public class Drivetrain extends SubsystemBase {
   }
 
   public double getAverageRateInchPerSec() {
-    return (getLeftRateInchPerSec() + getRightRateInchPerSec()) / 2.0;
+    return (m_rightEncoder.getRate() + m_leftEncoder.getRate()) / 2.0;
   }
 
   /**
