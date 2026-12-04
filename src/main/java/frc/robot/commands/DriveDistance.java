@@ -51,7 +51,14 @@ public class DriveDistance extends Command {
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    SmartDashboard.putNumber("dirveDist", m_drive.getAverageDistanceInch());
+    // THIS LINE VV
+    SmartDashboard.putNumber(
+      "dirveDist", m_drive.getAverageDistanceInch());
+    // bonus line :-)
+      SmartDashboard.putNumber(
+      "driveAngle", m_drive.getGyroAngleZ());
+
+
     // Compare distance travelled from start to desired distance
     return Math.abs(m_drive.getAverageDistanceInch()) 
             >= m_distance;

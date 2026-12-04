@@ -12,6 +12,7 @@ import frc.robot.commands.AutonomousDistance;
 import frc.robot.commands.AutonomousTime;
 import frc.robot.commands.DriveDistance;
 import frc.robot.commands.DriveDistanceOnOff;
+import frc.robot.commands.DriveDistanceOnOffTwo;
 import frc.robot.subsystems.Arm;
 import frc.robot.subsystems.Drivetrain;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
@@ -68,15 +69,20 @@ public class RobotContainer {
     // joystickAButton
     //     .onTrue(new InstantCommand(() -> m_arm.setAngle(45.0), m_arm))
     //     .onFalse(new InstantCommand(() -> m_arm.setAngle(0.0), m_arm));
-    joystickAButton.onTrue(new DriveDistance(1, 10, m_drivetrain));
+    // THIS LINE VV
+    joystickAButton.onTrue(
+      new DriveDistance(1, 10, 
+                          m_drivetrain));
 
     JoystickButton joystickBButton = new JoystickButton(m_controller, 2);
-    joystickBButton
-        .onTrue(new InstantCommand(() -> m_arm.setAngle(90.0), m_arm))
-        .onFalse(new InstantCommand(() -> m_arm.setAngle(0.0), m_arm));
+    // joystickBButton
+    //     .onTrue(new InstantCommand(() -> m_arm.setAngle(90.0), m_arm))
+    //     .onFalse(new InstantCommand(() -> m_arm.setAngle(0.0), m_arm));
+
+    joystickBButton.onTrue(new DriveDistanceOnOffTwo(1, 200, m_drivetrain));
 
     // Setup SmartDashboard options
-    m_chooser.setDefaultOption("OnOffDrive", new DriveDistanceOnOff(0.85, 100, m_drivetrain));
+    m_chooser.setDefaultOption("OnOffDrive", new DriveDistanceOnOffTwo(0.85, 100, m_drivetrain));
     // m_chooser.setDefaultOption("Auto Routine Distance", new AutonomousDistance(m_drivetrain));
     // m_chooser.addOption("Auto Routine Time", new AutonomousTime(m_drivetrain));
     SmartDashboard.putData(m_chooser);
