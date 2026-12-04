@@ -84,6 +84,18 @@ public class Drivetrain extends SubsystemBase {
     return (getLeftDistanceInch() + getRightDistanceInch()) / 2.0;
   }
 
+  public double getLeftRateInchPerSec() {
+    return m_leftEncoder.getRate();
+  }
+
+  public double getRightRateInchPerSec() {
+    return m_rightEncoder.getRate();
+  }
+
+  public double getAverageRateInchPerSec() {
+    return (getLeftRateInchPerSec() + getRightRateInchPerSec()) / 2.0;
+  }
+
   /**
    * The acceleration in the X-axis.
    *

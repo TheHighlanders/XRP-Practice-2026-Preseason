@@ -64,7 +64,7 @@ public class DriveDistancePControllerFF extends Command {
     double kP = SmartDashboard.getNumber("DRIVE_STEER_KP", DRIVE_STEER_KP);
     double feed_forward = SmartDashboard.getNumber("DRIVE_STEER_FEED_FORWARD", DRIVE_STEER_FEED_FORWARD);
     
-    // The feed forward is the bias 
+    // The feed forward is the bias
     steer = error * kP + feed_forward;
 
     // Let the dashboard know what steer we decided to apply
