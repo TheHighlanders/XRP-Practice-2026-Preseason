@@ -12,6 +12,7 @@ public class DriveDistanceOnOff extends Command {
   private final Drivetrain m_drive;
   private final double m_distance;
   private final double m_speed;
+  private final double m_feed_forward;
 
   /**
    * Creates a new DriveDistance. This command will drive your your robot for a desired distance at
@@ -25,12 +26,14 @@ public class DriveDistanceOnOff extends Command {
     m_distance = inches;
     m_speed = speed;
     m_drive = drive;
+    m_feed_forward = 0;
     addRequirements(drive);
   }
 
   // Called when the command is initially scheduled.
   @Override
   public void initialize() {
+    SmartDashboard.putNumber("feed forward", m_feed_forward);
     m_drive.arcadeDrive(0, 0);
     m_drive.resetEncoders();
   }
@@ -38,17 +41,25 @@ public class DriveDistanceOnOff extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    double leftDist, rightDist;
+    //m_drive.arcadeDrive(m_speed, 0);
+    Double leftDist, rightDist;
     leftDist = m_drive.getLeftDistanceInch();
     rightDist = m_drive.getRightDistanceInch();
     double error = leftDist-rightDist;
     double K_P = 0.01;
-    double steer = error * K_P;
+    double m_feed_forward = 0;
+
+    //SmartDashboard.putNumber("feed forward", m_feed_forward);
+
+    double steer = (error * K_P) + m_feed_forward;
     m_drive.arcadeDrive(m_speed, steer);
 
-    double turn = 0.0;
 
     SmartDashboard.putNumber("error", error);
+
+
+
+
   }
 
   // Called once the command ends or is interrupted.
